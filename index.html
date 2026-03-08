@@ -21,8 +21,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
+      /* Изменено на flex-start, чтобы при большом контенте страница нормально скроллилась */
+      justify-content: flex-start;
+      padding: 6vh 20px 40px; 
       overflow-x: hidden;
     }
 
@@ -164,11 +165,72 @@
       padding-bottom: 30px;
     }
 
+    /* РАЗДЕЛ АЛЬБОМ */
+    .album-container {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+      max-width: 700px;
+      width: 100%;
+      margin-top: 40px;
+      padding: 40px 30px;
+      text-align: center;
+      animation: fadeInDown 1.2s ease-out;
+    }
+
+    .album-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #d4417e;
+      margin-bottom: 10px;
+    }
+
+    .album-subtitle {
+      color: #777;
+      margin-bottom: 30px;
+      font-size: 1.05rem;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+    }
+
+    .photo-item {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      aspect-ratio: 1 / 1; /* Квадратные превью для аккуратной сетки */
+      background-color: #f8e1e9;
+      position: relative;
+    }
+
+    .photo-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(212, 65, 126, 0.3);
+      z-index: 2;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.1); /* Легкое увеличение фото при наведении */
+    }
+
     @keyframes fadeInDown {
       from { opacity: 0; transform: translateY(-20px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    /* Адаптивность для телефонов */
     @media (max-width: 500px) {
       .header { padding: 40px 20px 95px; }
       .header h1 { font-size: 3.2rem; }
@@ -177,6 +239,16 @@
       .nav-btn { font-size: 0.85rem; padding: 8px 16px; }
       .content { padding: 0 20px 40px; }
       .message { font-size: 1.05rem; }
+      
+      /* Адаптивность альбома */
+      .album-container { padding: 30px 20px; }
+      .album-title { font-size: 2rem; }
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 колонки на мобильных */
+      }
+      .photo-item:nth-child(7) {
+        grid-column: span 2; /* 7-я фотография будет красиво занимать всю ширину внизу */
+      }
     }
   </style>
 </head>
@@ -202,7 +274,6 @@
       <p class="message" id="girl-message"></p>
 
       <!-- Видео -->
-
       <div class="video-container">
         <!-- ВАЖНО: Ссылка должна быть именно с /embed/ внутри, а не /watch?v= -->
         <!-- Замените "ВАШ_КОД_ВИДЕО" на реальный код вашего видео с YouTube -->
@@ -210,12 +281,29 @@
             title="Дайындық видеосы" 
             frameborder="0" 
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen></iframe>
-      </div> -->
+            allowfullscreen></iframe> -->
+      </div>
 
       <div class="footer">
         Осы сыйлық жүрегіңізді жылытсын ❤️
       </div>
+    </div>
+  </div>
+
+  <!-- РАЗДЕЛ АЛЬБОМ -->
+  <div class="album-container" id="album-section">
+    <h2 class="album-title">Естеліктер альбомы 📸</h2>
+    <p class="album-subtitle">Біздің ең керемет сәттеріміз</p>
+    
+    <div class="photo-grid">
+      <!-- 7 фотографий. Вы можете менять расширения (.jpg, .jpeg, .png), главное чтобы они лежали в папке photos -->
+      <div class="photo-item"><img src="photos/1.jpeg" alt="Фото 1" onerror="this.src='https://via.placeholder.com/300x300/f8e1e9/d4417e?text=1.jpg'"></div>
+      <div class="photo-item"><img src="photos/2.jpeg" alt="Фото 2" onerror="this.src='https://via.placeholder.com/300x300/f8e1e9/d4417e?text=2.jpeg'"></div>
+      <div class="photo-item"><img src="photos/3.jpeg" alt="Фото 3" onerror="this.src='https://via.placeholder.com/300x300/f8e1e9/d4417e?text=3.jpg'"></div>
+      <div class="photo-item"><img src="photos/4.jpeg" alt="Фото 4" onerror="this.src='https://via.placeholder.com/300x300/f8e1e9/d4417e?text=4.jpg'"></div>
+      <div class="photo-item"><img src="photos/5.jpeg" alt="Фото 5" onerror="this.src='https://via.placeholder.com/300x300/f8e1e9/d4417e?text=5.jpg'"></div>
+      <div class="photo-item"><img src="photos/6.jpeg" alt="Фото 6" onerror="this.src='https://via.placeholder.com/300x300/f8e1e9/d4417e?text=6.jpeg'"></div>
+      <div class="photo-item"><img src="photos/7.jpeg" alt="Фото 7" onerror="this.src='https://via.placeholder.com/300x300/f8e1e9/d4417e?text=7.jpg'"></div>
     </div>
   </div>
 
@@ -328,10 +416,10 @@
       }, 300); // небольшая задержка для анимации
     }
 
-    // Инициализация при загрузке страницы
-    window.onload = () => {
+    // Инициализация при загрузке страницы (исправлено с window.onload на DOMContentLoaded)
+    document.addEventListener('DOMContentLoaded', () => {
       renderNavigation();
-    };
+    });
   </script>
 </body>
 </html>
